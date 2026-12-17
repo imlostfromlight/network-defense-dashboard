@@ -1,0 +1,141 @@
+SCENARIOS = [
+    {
+        'id': 'port_scan',
+        'name': 'Port Scan / Reconnaissance',
+        'description': 'Attacker scans the target zone to discover open ports and running services.',
+        'color': 'blue',
+        'phases': [
+            {
+                'title': 'SYN Scan Detected',
+                'description': 'A SYN port scan originating from 185.220.101.42 was detected targeting multiple hosts in the zone.',
+                'severity': 1,
+                'compromise': False,
+                'min_clearance_to_view': 1,
+            },
+            {
+                'title': 'Service Enumeration in Progress',
+                'description': 'Banner grabbing and service version detection detected on ports 22, 80, 443, 3306.',
+                'severity': 2,
+                'compromise': False,
+                'min_clearance_to_view': 1,
+            },
+            {
+                'title': 'OS Fingerprinting Attempt',
+                'description': 'TTL-based and TCP stack fingerprinting used to identify operating systems of live hosts.',
+                'severity': 2,
+                'compromise': False,
+                'min_clearance_to_view': 2,
+            },
+        ],
+    },
+    {
+        'id': 'brute_force',
+        'name': 'Brute Force Attack',
+        'description': 'Automated credential stuffing and brute force against SSH/RDP services.',
+        'color': 'yellow',
+        'phases': [
+            {
+                'title': 'Repeated Failed Authentication',
+                'description': '247 failed SSH login attempts from 91.108.4.15 in the last 5 minutes.',
+                'severity': 2,
+                'compromise': False,
+                'min_clearance_to_view': 1,
+            },
+            {
+                'title': 'Credential Stuffing Detected',
+                'description': 'Known leaked credential pairs being used against multiple accounts. Source: 91.108.4.15.',
+                'severity': 3,
+                'compromise': False,
+                'min_clearance_to_view': 2,
+            },
+            {
+                'title': 'Unauthorized Access Achieved',
+                'description': 'Attacker successfully authenticated using compromised credentials. Active session established.',
+                'severity': 4,
+                'compromise': True,
+                'min_clearance_to_view': 2,
+            },
+        ],
+    },
+    {
+        'id': 'ransomware',
+        'name': 'Ransomware Outbreak',
+        'description': 'Ransomware payload delivered via phishing, begins encrypting files and spreading laterally.',
+        'color': 'orange',
+        'phases': [
+            {
+                'title': 'Malicious Email Attachment Executed',
+                'description': 'User opened a macro-enabled document. PowerShell dropper executed in background.',
+                'severity': 2,
+                'compromise': False,
+                'min_clearance_to_view': 1,
+            },
+            {
+                'title': 'Ransomware Payload Deployed',
+                'description': 'Encrypted payload unpacked in memory. C2 beacon established to 194.165.16.77:443.',
+                'severity': 3,
+                'compromise': True,
+                'min_clearance_to_view': 2,
+            },
+            {
+                'title': 'File Encryption Started',
+                'description': 'Mass file encryption in progress. Shadow copies being deleted. Ransom note dropped.',
+                'severity': 4,
+                'compromise': True,
+                'min_clearance_to_view': 2,
+            },
+            {
+                'title': 'Lateral Movement via SMB',
+                'description': 'Ransomware spreading to adjacent hosts via SMB vulnerability (EternalBlue). Multiple hosts affected.',
+                'severity': 4,
+                'compromise': True,
+                'min_clearance_to_view': 3,
+            },
+        ],
+    },
+    {
+        'id': 'apt',
+        'name': 'Advanced Persistent Threat (APT)',
+        'description': 'Multi-stage targeted attack: spear phishing → initial access → privilege escalation → data exfiltration.',
+        'color': 'red',
+        'phases': [
+            {
+                'title': 'Spear Phishing Email Received',
+                'description': 'Highly targeted phishing email with spoofed sender impersonating CEO sent to finance department.',
+                'severity': 1,
+                'compromise': False,
+                'min_clearance_to_view': 1,
+            },
+            {
+                'title': 'Initial Foothold Established',
+                'description': 'Zero-day exploit in PDF reader triggered. Reverse shell opened to 45.142.212.100:8443.',
+                'severity': 3,
+                'compromise': True,
+                'min_clearance_to_view': 2,
+            },
+            {
+                'title': 'Privilege Escalation',
+                'description': 'Local privilege escalation via unpatched kernel vulnerability. SYSTEM/root access obtained.',
+                'severity': 4,
+                'compromise': True,
+                'min_clearance_to_view': 3,
+            },
+            {
+                'title': 'Credential Harvesting',
+                'description': 'LSASS memory dumped. Domain admin credentials extracted. Pass-the-hash attack prepared.',
+                'severity': 4,
+                'compromise': True,
+                'min_clearance_to_view': 3,
+            },
+            {
+                'title': 'Data Exfiltration Detected',
+                'description': '4.2 GB of sensitive data transferred to external server via HTTPS tunnel. Exfiltration ongoing.',
+                'severity': 4,
+                'compromise': True,
+                'min_clearance_to_view': 3,
+            },
+        ],
+    },
+]
+
+SCENARIOS_BY_ID = {s['id']: s for s in SCENARIOS}
